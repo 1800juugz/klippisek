@@ -1,14 +1,17 @@
-const correctPassword = "banana";
+const correctPassword = "potatoli";
 
 const input = document.getElementById("password");
 const button = document.getElementById("unlockBtn");
 const message = document.getElementById("message");
 const reveal = document.getElementById("reveal");
 const mainImage = document.getElementById("mainImage");
+const subtitle = document.getElementById("subtitle");
+const title1 = document.getElementById("title1");
+const title2 = document.getElementById("title2");
 
-const artistImagePath = "./assets/images/mac.jpg";
 
-// 🔔 Telegram notification function
+const artistImagePath = "./assets/images/mac.gif";
+
 function notifyUnlock() {
     fetch(`https://api.telegram.org/bot8820949085:AAFT-ZD_5cA9VpIV_mJV_tvFD_6-tbYl53E/sendMessage`, {
         method: "POST",
@@ -39,7 +42,7 @@ button.addEventListener("click", function () {
 
             // STEP 1: fade image out
             mainImage.style.opacity = "0.2";
-            document.body.style.background = "#aa8aa1";
+            document.body.style.background = "#dcb5d4";
 
             setTimeout(() => {
 
@@ -55,6 +58,9 @@ button.addEventListener("click", function () {
             setTimeout(() => {
                 input.style.display = "none";
                 button.style.display = "none";
+                subtitle.style.display = "none";
+                title1.style.display = "none";
+                title2.style.display = "none";
 
                 reveal.style.display = "block";
             }, 900);
